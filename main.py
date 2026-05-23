@@ -9,7 +9,7 @@ df=pd.read_csv('data.csv')
 #data cleaning
 df=df.drop_duplicates()
 #numerical data cleaning
-
+print(df.columns)
 df.columns=df.columns.str.strip().str.lower().str.replace(' ','_')
 df['price']=df['price'].str.replace(',','').astype(float)
 
@@ -57,3 +57,24 @@ if avg_rera_approved_price > avg_non_rera_approved_price:
     print("rera approved properties cost more than non rera approved properties")       
 else:    print("rera approved properties do not command a price premium")       
 
+#question 6" how does rera impact price?
+sns.boxplot(x='rera_approval',y='price',data=df)
+plt.title('Price distribution by RERA Approval')    
+#question 7: which BHK configuration is most expensive?
+
+
+#question 8: which property type is the most costliest?
+most_costliest_price=df.groupby('flat_type')['rate_per_sqft'].mean().idxmax()
+print("the most costliest property type is: ")
+print(most_costliest_price)
+
+#question 9: do certain builders price higher?
+avg_price_by_builder=df.groupby('company_name')['rate_per_sqft'].mean().sort_values(ascending=False).head(5)
+print("average price by builder: ") 
+print(avg_price_by_builder)
+
+#question 10: are large flats more expensive than smaller flats?
+sns.scatterplot(x='rate_per_sqft',y='price',data=df)    
+plt.title('Price vs Area (sqft)')
+plt.xlabel('Area (sqft)')
+plt.show()
